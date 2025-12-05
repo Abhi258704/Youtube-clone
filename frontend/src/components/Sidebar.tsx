@@ -1,0 +1,125 @@
+"use client";
+import React, { useState } from "react";
+import { Sidebarr, SidebarBody, SidebarLink } from "./ui/sidebar";
+import {
+    IconArrowLeft,
+    IconBrandTabler,
+    IconSettings,
+    IconUserBolt,
+    IconHome ,
+} from "@tabler/icons-react";
+import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+
+interface Link {
+  label: string;
+  href: string;
+}
+
+interface SidebarProps {
+  link: Link[];
+  open: boolean;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  children?: React.ReactNode; // ← allow passing dynamic content
+}
+
+export function Sidebar({ link, children }: SidebarProps) {
+    const links = [
+        {
+            label: "Home",
+            href: "/",
+            icon: (
+                <IconHome className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+            ),
+        },
+        {
+            label: "Profile",
+            href: "/profile",
+            icon: (
+                <IconUserBolt className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+            ),
+        },
+        {
+            label: "Settings",
+            href: "/setting",
+            icon: (
+                <IconSettings className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+            ),
+        },
+        {
+            label: "Logout",
+            href: "#",
+            icon: (
+                <IconArrowLeft className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+            ),
+        },
+    ];
+    const [open, setOpen] = useState(false);
+    return (
+        <div
+            className={cn(
+                "mx-auto flex w-full flex-1 flex-col overflow-hidden rounded-md border border-neutral-200 bg-gray-100 md:flex-row dark:border-neutral-700 dark:bg-neutral-800",
+                "h-[calc(100vh-70px)]" // full viewport height
+            )}
+        >
+            <Sidebarr open={open} setOpen={setOpen}>
+                <SidebarBody className="justify-between gap-10">
+                    <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
+                        
+                        <div className="mt-8 flex flex-col gap-2">
+                            {links.map((link, idx) => (
+                                <SidebarLink key={idx} link={link} />
+                            ))}
+                        </div>
+                    </div>
+                    <div>
+                        <SidebarLink
+                            link={{
+                                label: "BabyCoder",
+                                href: "/profile",
+                                icon: (
+                                    <img
+                                        src="/images/logo.jpg"
+                                        className="h-7 w-7 shrink-0 rounded-full"
+                                        width={50}
+                                        height={50}
+                                        alt="Avatar"
+                                    />
+                                ),
+                            }}
+                        />
+                    </div>
+                </SidebarBody>
+            </Sidebarr>
+             {/* <Dashboard/> */}
+             <div className="flex-1 h-full p-2 md:p-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-tl-2xl flex flex-col gap-2">{children}</div>
+        </div>
+    );
+}
+
+// Dummy dashboard component with content
+// const Dashboard = () => {
+//     return (
+//         <div className="flex flex-1">
+//             <div className="flex h-full w-full flex-1 flex-col gap-2 rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10 dark:border-neutral-700 dark:bg-neutral-900">
+//                 {/* <div className="flex gap-2">
+//                     {[...new Array(4)].map((i, idx) => (
+//                         <div
+//                             key={"first-array-demo-1" + idx}
+//                             className="h-20 w-full rounded-lg bg-gray-100 dark:bg-neutral-800"
+//                         ></div>
+//                     ))}
+//                 </div>
+//                 <div className="flex flex-1 gap-2">
+//                     {[...new Array(2)].map((i, idx) => (
+//                         <div
+//                             key={"second-array-demo-1" + idx}
+//                             className="h-full w-ful rounded-lg bg-gray-100 dark:bg-neutral-800"
+//                         ></div>
+//                     ))}
+//                 </div> */}
+//             </div>
+//         </div>
+//     );
+// };
